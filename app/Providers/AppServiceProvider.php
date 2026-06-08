@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\TelegramService;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -15,7 +16,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(TelegramService::class, fn (): TelegramService => new TelegramService(
+            botToken: (string) config('telegram.bot_token'),
+        ));
     }
 
     /**

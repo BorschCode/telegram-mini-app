@@ -2,7 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+// Registered in bootstrap/app.php via then: — no web middleware, works before migrations.
+Route::inertia('/tg-mini-app/sandbox', 'telegram/sandbox')->name('telegram.sandbox');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
